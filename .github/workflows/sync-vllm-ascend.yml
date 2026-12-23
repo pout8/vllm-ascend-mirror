@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       packages: write
+      contents: read
     env:
       TAG: ${{ inputs.tag }}
       ARCH: ${{ inputs.arch }}
@@ -77,5 +78,5 @@ jobs:
           \`\`\`
           NOTE
           )
-          gh release delete "${TAG}-${ARCH}" --yes --cleanup-tag || true
-          gh release create "${TAG}-${ARCH}" /tmp/out/* --title "vllm-ascend ${TAG} (${ARCH})" --notes "$NOTES"
+          gh release delete "${TAG}-${ARCH}" --repo "${GITHUB_REPOSITORY}" --yes --cleanup-tag || true
+          gh release create "${TAG}-${ARCH}" /tmp/out/* --repo "${GITHUB_REPOSITORY}" --title "vllm-ascend ${TAG} (${ARCH})" --notes "$NOTES"
